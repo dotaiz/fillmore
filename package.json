@@ -1,0 +1,35 @@
+{
+  "name": "fillmore",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Browser extension that finds jobs matching what you are looking for and helps fill the application. Runs entirely in the browser.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node build.mjs && node e2e/run.mjs",
+    "package": "node build.mjs && cd dist && rm -f fillmore-extension.zip && zip -qr fillmore-extension.zip extension"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-select": "^5.10.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

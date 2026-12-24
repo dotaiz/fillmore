@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Fillmore",
+  "version": "0.2.0",
+  "description": "Finds jobs that match what you are looking for and helps fill the application. Everything stays in your browser.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "unlimitedStorage", "scripting", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "Open Fillmore", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.anthropic.com https://api.openai.com https://remoteok.com https://jobicy.com https://www.arbeitnow.com https://boards-api.greenhouse.io https://api.lever.co https://api.ashbyhq.com https://api.adzuna.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

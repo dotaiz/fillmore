@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- Synthetic form modelled on the markup of a job-boards.greenhouse.io
+     application page: aria-labelled text inputs, react-select style
+     comboboxes with a hidden "required" shadow input, and visually hidden
+     file inputs inside a labelled group. -->
+<html>
+<head><title>Job Application for Staff Engineer at Example Co</title></head>
+<body>
+<h1>Staff Engineer</h1>
+<p>Example Co builds tools for bakers. You will lead the ordering platform team.</p>
+<form id="application-form">
+  <div class="field-wrapper">
+    <label id="first_name-label" for="first_name" class="label">First Name<span aria-hidden="true">*</span></label>
+    <input id="first_name" class="input" aria-label="First Name" aria-required="true" type="text" autocomplete="given-name" value="">
+  </div>
+  <div class="field-wrapper">
+    <label id="last_name-label" for="last_name" class="label">Last Name<span aria-hidden="true">*</span></label>
+    <input id="last_name" class="input" aria-label="Last Name" aria-required="true" type="text" autocomplete="family-name" value="">
+  </div>
+  <div class="field-wrapper">
+    <label id="email-label" for="email" class="label">Email<span aria-hidden="true">*</span></label>
+    <input id="email" class="input" aria-label="Email" aria-required="true" type="text" autocomplete="email" value="">
+  </div>
+  <fieldset class="phone-input">
+    <legend class="visually-hidden">Phone</legend>
+    <div class="select">
+      <label id="country-label" for="country" class="label select__label">Country<span aria-hidden="true">*</span></label>
+      <div class="select-shell">
+        <div class="select__control">
+          <div class="select__value-container">
+            <div class="select__placeholder" id="react-select-country-placeholder"></div>
+            <input class="select__input" id="country" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-haspopup="true" aria-labelledby="country-label" aria-required="true" aria-describedby="react-select-country-placeholder" value="">
+          </div>
+        </div>
+        <input required tabindex="-1" aria-hidden="true" class="requiredInput" value="">
+      </div>
+    </div>
+    <label id="phone-label" for="phone" class="label">Phone<span aria-hidden="true">*</span></label>
+    <input id="phone" class="input" aria-label="Phone" aria-required="true" type="tel">
+  </fieldset>
+  <div class="field-wrapper">
+    <div role="group" aria-labelledby="upload-label-resume" aria-required="true" class="file-upload">
+      <div id="upload-label-resume" class="label upload-label">Resume/CV<span class="required">*</span></div>
+      <button type="button" class="btn">Attach</button>
+      <label class="visually-hidden" for="resume">Attach</label>
+      <input id="resume" class="visually-hidden" type="file" accept=".pdf,.doc,.docx,.txt,.rtf">
+    </div>
+  </div>
+  <div class="field-wrapper">
+    <div role="group" aria-labelledby="upload-label-cover_letter" aria-required="false" class="file-upload">
+      <div id="upload-label-cover_letter" class="label upload-label">Cover Letter</div>
+      <button type="button" class="btn">Attach</button>
+      <label class="visually-hidden" for="cover_letter">Attach</label>
+      <input id="cover_letter" class="visually-hidden" type="file" accept=".pdf,.doc,.docx,.txt,.rtf">
+    </div>
+  </div>
+  <div class="field-wrapper">
+    <label id="question_1-label" for="question_1" class="label">LinkedIn Profile</label>
+    <input id="question_1" class="input" aria-label="LinkedIn Profile" aria-required="false" type="text" value="">
+  </div>
+  <div class="field-wrapper">
+    <div class="select">
+      <label id="question_2-label" for="question_2" class="label select__label">Are you legally authorized to work in the United States?<span aria-hidden="true">*</span></label>
+      <div class="select-shell">
+        <div class="select__control">
+          <input class="select__input" id="question_2" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-labelledby="question_2-label" aria-required="true" value="">
+        </div>
+        <input required tabindex="-1" aria-hidden="true" class="requiredInput" value="">
+      </div>
+    </div>
+  </div>
+  <div class="field-wrapper">
+    <label id="question_3-label" for="question_3" class="label">Why do you want to work at Example Co?<span aria-hidden="true">*</span></label>
+    <textarea id="question_3" class="input" aria-label="Why do you want to work at Example Co?" aria-required="true" aria-describedby="question_3-help"></textarea>
+    <p id="question_3-help">Maximum 200 words.</p>
+  </div>
+  <fieldset class="checkbox">
+    <legend class="label">Which of these have you used in production?<span aria-hidden="true">*</span></legend>
+    <div><input type="checkbox" id="question_4_a" name="question_4[]" value="101"><label for="question_4_a">PostgreSQL</label></div>
+    <div><input type="checkbox" id="question_4_b" name="question_4[]" value="102"><label for="question_4_b">Kafka</label></div>
+    <div><input type="checkbox" id="question_4_c" name="question_4[]" value="103"><label for="question_4_c">Kubernetes</label></div>
+  </fieldset>
+  <div class="eeoc__container">
+    <h2>Voluntary Self-Identification</h2>
+    <div class="select">
+      <label id="gender-label" for="gender" class="label select__label">Gender</label>
+      <div class="select-shell">
+        <div class="select__control">
+          <input class="select__input" id="gender" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-labelledby="gender-label" aria-required="false" value="">
+        </div>
+      </div>
+    </div>
+  </div>
+  <input type="hidden" name="fingerprint" value="abc">
+  <div class="application--submit"><button type="submit" class="btn">Submit application</button></div>
+</form>
+</body>
+</html>

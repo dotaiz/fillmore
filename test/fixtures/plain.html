@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- A plain server-rendered form in the style of Lever and older boards:
+     wrapping labels, native selects, radio groups without a fieldset, a
+     consent checkbox and a sign-in box. -->
+<html>
+<head><title>Apply - Backend Engineer</title></head>
+<body>
+<form id="signin">
+  <input type="email" name="login_email" placeholder="Email">
+  <input type="password" name="login_password" placeholder="Password">
+  <button type="submit">Sign in</button>
+</form>
+<form id="apply">
+  <ul>
+    <li class="application-question">
+      <label><div class="application-label">Full name<span class="required">✱</span></div>
+        <div class="application-field"><input type="text" name="name" required></div></label>
+    </li>
+    <li class="application-question">
+      <label><div class="application-label">Current company</div>
+        <div class="application-field"><input type="text" name="org" value="Already Typed Inc"></div></label>
+    </li>
+    <li class="application-question">
+      <label for="degree">Highest degree</label>
+      <select id="degree" name="degree">
+        <option value="">Select...</option>
+        <option value="hs">High School</option>
+        <option value="ba">Bachelor's Degree</option>
+        <option value="ms">Master's Degree</option>
+        <option value="phd">Doctorate</option>
+      </select>
+    </li>
+    <li class="application-question">
+      <div class="application-label">Will you require visa sponsorship?<span class="required">✱</span></div>
+      <div class="application-field">
+        <ul>
+          <li><label><input type="radio" name="cards[sponsor]" value="Yes" required><span>Yes</span></label></li>
+          <li><label><input type="radio" name="cards[sponsor]" value="No"><span>No</span></label></li>
+          <li><label><input type="radio" name="cards[sponsor]" value="Not sure"><span>Not sure</span></label></li>
+        </ul>
+      </div>
+    </li>
+    <li class="application-question">
+      <label for="years">Years of experience</label>
+      <input type="number" id="years" name="years">
+    </li>
+    <li class="application-question">
+      <label><input type="checkbox" name="consent" required> I agree to the privacy policy</label>
+    </li>
+    <li style="display:none">
+      <label for="trap">Leave this empty</label><input type="text" id="trap" name="trap">
+    </li>
+    <li><input type="text" name="readonly_ref" value="REF-1" readonly></li>
+    <li><input type="text" name="disabled_one" disabled></li>
+  </ul>
+  <button type="submit">Submit application</button>
+</form>
+</body>
+</html>
